@@ -1,6 +1,6 @@
 {
   "domain": "attack_heatpump",
-  "name": "ATTACK Heat Pump (Unofficial)",
+  "name": "ATTACK Heat Pump (Unofficial) – Jackdaw",
   "codeowners": ["@Kavkic"],
   "config_flow": true,
   "documentation": "https://github.com/Kavkic/ha-attack-heatpump",
