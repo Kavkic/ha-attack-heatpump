@@ -1,5 +1,13 @@
 # Změny
 
+## 0.2.2
+
+- Podrobný návod na přesměrování v routeru, včetně kontroly, vrácení zpět
+  a jiných routerů než MikroTik.
+- Návod začíná podmínkami, které musí splňovat router.
+- Průvodce nastavením vysvětluje, že bez přesměrování data nepřijdou a co musí
+  umět router.
+
 ## 0.2.1
 
 - V názvu, průvodci nastavením a návodu je uvedeno, že jde o neoficiální integraci.

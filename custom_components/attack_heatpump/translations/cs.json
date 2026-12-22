@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Tepelné čerpadlo ATTACK (neoficiální)",
-        "description": "Toto je neoficiální integrace, výrobce ATTACK ji nevytvořil ani nepodporuje. Home Assistant bude na tomto portu čekat na panel čerpadla. Spojení panelu je potřeba přesměrovat sem v routeru, viz dokumentace.",
+        "description": "Toto je neoficiální integrace, výrobce ATTACK ji nevytvořil ani nepodporuje. Home Assistant bude na tomto portu čekat na panel čerpadla. Aby přišla data, je potřeba v routeru přesměrovat spojení panelu (TCP port 18899) na IP adresu Home Assistantu. Router musí umět přesměrovat odchozí spojení jednoho zařízení (DNAT), běžné přesměrování portů nestačí. Podmínky a příkazy pro MikroTik jsou v dokumentaci integrace.",
         "data": {
           "port": "Port",
           "cloud": "Zachovat server a aplikaci ATTACK",

@@ -40,6 +40,36 @@ Venkovní teplota, ke které bod křivky patří, je v atributu `outdoor_tempera
 Než poprvé změníte neověřenou hodnotu, porovnejte ji s panelem čerpadla.
 Pozor na nejvyšší přípustnou teplotu podlahového topení.
 
+## Než začnete: podmínky pro router
+
+> **Bez vhodného routeru integrace nedostane žádná data.** Ověřte si to dřív,
+> než ji nainstalujete.
+
+Router v síti, kde je čerpadlo, musí:
+
+1. přesměrovat **odchozí** spojení (DNAT) na TCP port 18899 na jiné zařízení
+   v místní síti,
+2. omezit toto pravidlo jen na IP adresu panelu čerpadla,
+3. přidat k němu maškarádu (SNAT, *hairpin NAT*), pokud je Home Assistant ve
+   stejné síti jako panel,
+4. přidělit panelu i Home Assistantu stálou IP adresu.
+
+| Router | Použitelnost |
+|---|---|
+| MikroTik | ano, vyzkoušeno, příkazy jsou níže |
+| OpenWrt, OPNsense, pfSense | mají to umět, nevyzkoušeno |
+| Běžný domácí router nebo router od operátora | většinou ne |
+
+Obyčejné „přesměrování portů“ **nestačí**. Platí jen pro spojení z internetu
+dovnitř, panel se ale připojuje zevnitř ven.
+
+Panel musí být připojený přes tento router a Home Assistant z něj musí být
+dostupný. Je-li čerpadlo na jiném místě než Home Assistant, je mezi oběma sítěmi
+potřeba VPN. To zatím nebylo vyzkoušeno.
+
+Když router podmínky nesplňuje, můžete ho vyměnit, nebo zkusit náhradní řešení
+přes DNS, viz [Jiné routery](#jiné-routery).
+
 ## Instalace
 
 1. HACS → Vlastní repozitáře → přidat adresu tohoto repozitáře jako *Integrace*.
@@ -50,14 +80,81 @@ Pozor na nejvyšší přípustnou teplotu podlahového topení.
 
 ### Přesměrování v routeru
 
-Panel se připojuje na `heatpump.attack.sk`, TCP port 18899. Toto spojení musí
-skončit na IP adrese Home Assistantu, port 18899. Příklad pro MikroTik:
+Home Assistant si data z čerpadla sám nestahuje. Panel čerpadla se připojuje
+na server výrobce `heatpump.attack.sk`, TCP port 18899, a router musí toto
+spojení poslat na Home Assistant:
 
 ```
-/ip firewall nat
-add chain=dstnat src-address=IP_PANELU protocol=tcp dst-port=18899 action=dst-nat to-addresses=IP_HOME_ASSISTANTU to-ports=18899
-add chain=srcnat src-address=IP_PANELU dst-address=IP_HOME_ASSISTANTU protocol=tcp dst-port=18899 action=masquerade
+bez přesměrování:  panel → server ATTACK → aplikace
+s přesměrováním:   panel → Home Assistant → server ATTACK → aplikace
 ```
+
+Dokud pravidla nejsou nastavená, je čerpadlo v aplikaci ATTACK online, ale
+v Home Assistantu je *Panel* odpojený a ostatní hodnoty nedostupné.
+
+Postup pro MikroTik (WinBox → New Terminal). Místo `IP_PANELU`,
+`IP_HOME_ASSISTANTU` a `IP_SERVERU` dosaďte skutečné adresy.
+
+**1. Zjistěte IP adresu panelu.** První příkaz vypíše adresu serveru ATTACK,
+druhý spojení na něj. Panel je `SRC-ADDRESS` u spojení na port 18899.
+
+```
+:put [:resolve heatpump.attack.sk]
+/ip firewall connection print where dst-address~"IP_SERVERU"
+```
+
+**2. Panelu nastavte stálou adresu**, jinak pravidla po její změně přestanou
+platit. Stálou adresu má mít i Home Assistant.
+
+```
+/ip dhcp-server lease make-static [find address=IP_PANELU]
+```
+
+**3. Přidejte obě pravidla.** První posílá panel na Home Assistant, druhé
+zajistí, že se odpovědi vrátí přes router. Bez druhého spojení v jedné síti
+nefunguje.
+
+```
+/ip firewall nat add chain=dstnat src-address=IP_PANELU protocol=tcp dst-port=18899 action=dst-nat to-addresses=IP_HOME_ASSISTANTU to-ports=18899 comment="ATTACK-HA"
+/ip firewall nat add chain=srcnat src-address=IP_PANELU dst-address=IP_HOME_ASSISTANTU protocol=tcp dst-port=18899 action=masquerade comment="ATTACK-HA"
+```
+
+**4. Ukončete stávající spojení panelu.** Pravidla platí jen pro nová spojení,
+panel se do pár minut připojí znovu.
+
+```
+/ip firewall connection remove [find src-address~"IP_PANELU"]
+```
+
+**5. Zkontrolujte výsledek.** Výpis musí mít dva řádky, `dstnat` i `srcnat`,
+a počty paketů nesmí zůstat na nule. V Home Assistantu se zapne *Panel*
+a objeví se hodnoty.
+
+```
+/ip firewall nat print stats where comment="ATTACK-HA"
+```
+
+**Vrácení zpět:** po vypnutí pravidel a ukončení spojení (krok 4) mluví panel
+zase přímo se serverem ATTACK.
+
+```
+/ip firewall nat disable [find comment="ATTACK-HA"]
+```
+
+#### Jiné routery
+
+Router musí splňovat [podmínky výše](#než-začnete-podmínky-pro-router). Nastavte
+v něm totéž co na MikroTiku: DNAT jen pro adresu panelu a k němu maškarádu.
+Běžné „přesměrování portů“ místo toho nepoužívejte, port 18899 by se tím otevřel
+do internetu.
+
+Pokud router umí vlastní DNS záznamy, lze zkusit nasměrovat jméno
+`heatpump.attack.sk` na IP adresu Home Assistantu. V integraci pak musí zůstat
+port 18899. Funguje to jen tehdy, když se panel ptá na adresu serveru přes DNS
+routeru, a na čerpadle to zatím nebylo ověřeno. Integrace sama hledá server
+ATTACK přes veřejné DNS, takže předávání výrobci tím netrpí.
+
+#### Na co si dát pozor
 
 Pravidlo omezte na IP adresu panelu. Kdyby platilo i pro Home Assistant, vracelo
 by se mu jeho vlastní spojení na server ATTACK. Integrace to pozná a zapíše do logu.
