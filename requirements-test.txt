@@ -1,0 +1,4 @@
+pytest-homeassistant-custom-component==0.13.375
+habluetooth==7.1.2
+bluetooth-auto-recovery==1.6.4
+ruff

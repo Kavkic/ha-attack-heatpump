@@ -1,0 +1,12 @@
+{
+  "domain": "attack_heatpump",
+  "name": "ATTACK Heat Pump (local)",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://github.com/OWNER/ha-attack-heatpump",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/OWNER/ha-attack-heatpump/issues",
+  "requirements": [],
+  "version": "0.2.0"
+}
