@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/Kavkic/ha-attack-heatpump/main/custom_components/attack_heatpump/brand/icon.png" alt="Jackdaw" width="128">
+
 # ATTACK Heat Pump: neoficiální integrace pro Home Assistant
 
 **Vytápění s Kavkou – projekt Jackdaw** · autor: Jan Kavka
