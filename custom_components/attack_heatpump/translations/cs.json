@@ -1,0 +1,265 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Tepelné čerpadlo ATTACK",
+        "description": "Home Assistant bude na tomto portu čekat na panel čerpadla. Spojení panelu je potřeba přesměrovat sem v routeru, viz dokumentace.",
+        "data": {
+          "port": "Port",
+          "cloud": "Zachovat server a aplikaci ATTACK",
+          "allow_control": "Povolit ovládání z Home Assistantu"
+        },
+        "data_description": {
+          "cloud": "Zprávy se předávají výrobci. Po vypnutí mluví čerpadlo jen s Home Assistantem a aplikace ATTACK přestane fungovat.",
+          "allow_control": "Pokud je vypnuto, Home Assistant pouze čte a na čerpadle nic nemění."
+        }
+      }
+    },
+    "error": {
+      "port_in_use": "Port už něco používá."
+    },
+    "abort": {
+      "already_configured": "Tento port už je nastavený."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "cloud": "Zachovat server a aplikaci ATTACK",
+          "allow_control": "Povolit ovládání z Home Assistantu",
+          "cloud_host": "Server ATTACK"
+        },
+        "data_description": {
+          "cloud": "Zprávy se předávají výrobci. Po vypnutí mluví čerpadlo jen s Home Assistantem a aplikace ATTACK přestane fungovat.",
+          "allow_control": "Pokud je vypnuto, Home Assistant pouze čte a na čerpadle nic nemění."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "state": {
+        "name": "Stav",
+        "state": {
+          "idle": "Stojí",
+          "dhw": "Ohřívá vodu",
+          "heating": "Topí",
+          "cooling": "Chladí"
+        }
+      },
+      "mode": {
+        "name": "Režim",
+        "state": {
+          "heating": "Topení",
+          "dhw": "Teplá voda",
+          "heating_dhw": "Topení a teplá voda"
+        }
+      },
+      "outlet_temperature": {
+        "name": "Výstupní voda"
+      },
+      "inlet_temperature": {
+        "name": "Vratná voda"
+      },
+      "dhw_temperature": {
+        "name": "Teplá voda"
+      },
+      "heating_temperature": {
+        "name": "Topná voda"
+      },
+      "room_temperature": {
+        "name": "Pokoj"
+      },
+      "outdoor_temperature": {
+        "name": "Venkovní teplota"
+      },
+      "target_water_temperature": {
+        "name": "Cílová teplota vody"
+      },
+      "dhw_setpoint": {
+        "name": "Žádaná teplá voda"
+      },
+      "water_setpoint": {
+        "name": "Okruh 1 pevná teplota"
+      },
+      "exchanger_temperature": {
+        "name": "Deskový výměník"
+      },
+      "discharge_temperature": {
+        "name": "Výtlak"
+      },
+      "suction_temperature": {
+        "name": "Sání"
+      },
+      "evaporator_temperature": {
+        "name": "Výparník"
+      },
+      "power": {
+        "name": "Příkon"
+      },
+      "energy_heating": {
+        "name": "Spotřeba topení"
+      },
+      "energy_dhw": {
+        "name": "Spotřeba ohřevu vody"
+      },
+      "compressor_frequency": {
+        "name": "Frekvence kompresoru"
+      },
+      "expansion_valve": {
+        "name": "Expanzní ventil"
+      },
+      "high_pressure": {
+        "name": "Vysoký tlak"
+      },
+      "low_pressure": {
+        "name": "Nízký tlak"
+      },
+      "fan_speed": {
+        "name": "Ventilátor"
+      },
+      "current": {
+        "name": "Proud"
+      },
+      "voltage": {
+        "name": "Napětí"
+      },
+      "curve_1": {
+        "name": "Okruh 1 křivka bod 1"
+      },
+      "curve2_1": {
+        "name": "Okruh 2 křivka bod 1"
+      },
+      "curve_2": {
+        "name": "Okruh 1 křivka bod 2"
+      },
+      "curve2_2": {
+        "name": "Okruh 2 křivka bod 2"
+      },
+      "curve_3": {
+        "name": "Okruh 1 křivka bod 3"
+      },
+      "curve2_3": {
+        "name": "Okruh 2 křivka bod 3"
+      },
+      "curve_4": {
+        "name": "Okruh 1 křivka bod 4"
+      },
+      "curve2_4": {
+        "name": "Okruh 2 křivka bod 4"
+      },
+      "curve_5": {
+        "name": "Okruh 1 křivka bod 5"
+      },
+      "curve2_5": {
+        "name": "Okruh 2 křivka bod 5"
+      },
+      "water_setpoint_2": {
+        "name": "Okruh 2 pevná teplota"
+      },
+      "target_circuit_1": {
+        "name": "Okruh 1 cílová teplota"
+      },
+      "target_circuit_2": {
+        "name": "Okruh 2 cílová teplota"
+      }
+    },
+    "binary_sensor": {
+      "compressor": {
+        "name": "Kompresor"
+      },
+      "pump": {
+        "name": "Oběhové čerpadlo"
+      },
+      "valve_dhw": {
+        "name": "Ventil do teplé vody"
+      },
+      "panel": {
+        "name": "Panel"
+      },
+      "cloud": {
+        "name": "Server ATTACK"
+      },
+      "circuit_1": {
+        "name": "Okruh 1"
+      },
+      "circuit_2": {
+        "name": "Okruh 2"
+      }
+    },
+    "number": {
+      "dhw_setpoint_control": {
+        "name": "Nastavit teplou vodu"
+      },
+      "water_setpoint_control": {
+        "name": "Nastavit okruh 1 pevná teplota"
+      },
+      "curve_1_control": {
+        "name": "Nastavit okruh 1 křivka bod 1"
+      },
+      "curve2_1_control": {
+        "name": "Nastavit okruh 2 křivka bod 1"
+      },
+      "curve_2_control": {
+        "name": "Nastavit okruh 1 křivka bod 2"
+      },
+      "curve2_2_control": {
+        "name": "Nastavit okruh 2 křivka bod 2"
+      },
+      "curve_3_control": {
+        "name": "Nastavit okruh 1 křivka bod 3"
+      },
+      "curve2_3_control": {
+        "name": "Nastavit okruh 2 křivka bod 3"
+      },
+      "curve_4_control": {
+        "name": "Nastavit okruh 1 křivka bod 4"
+      },
+      "curve2_4_control": {
+        "name": "Nastavit okruh 2 křivka bod 4"
+      },
+      "curve_5_control": {
+        "name": "Nastavit okruh 1 křivka bod 5"
+      },
+      "curve2_5_control": {
+        "name": "Nastavit okruh 2 křivka bod 5"
+      },
+      "water_setpoint_2_control": {
+        "name": "Nastavit okruh 2 pevná teplota"
+      }
+    },
+    "select": {
+      "mode_control": {
+        "name": "Nastavit režim",
+        "state": {
+          "heating": "Topení",
+          "dhw": "Teplá voda",
+          "heating_dhw": "Topení a teplá voda"
+        }
+      }
+    },
+    "switch": {
+      "heating_curve": {
+        "name": "Okruh 1 ekvitermní regulace"
+      },
+      "zone_2": {
+        "name": "Okruh 2"
+      },
+      "heating_curve_2": {
+        "name": "Okruh 2 ekvitermní regulace"
+      }
+    }
+  },
+  "exceptions": {
+    "port_in_use": {
+      "message": "Port {port} už něco používá."
+    },
+    "not_connected": {
+      "message": "Tepelné čerpadlo není připojené."
+    },
+    "not_confirmed": {
+      "message": "Tepelné čerpadlo změnu nepotvrdilo. Zkontrolujte hodnotu na panelu."
+    }
+  }
+}

@@ -1,0 +1,265 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "ATTACK heat pump",
+        "description": "Home Assistant will wait on this port for the heat pump panel. The panel's connection must be redirected here in your router, see the documentation.",
+        "data": {
+          "port": "Port",
+          "cloud": "Keep the ATTACK server and app working",
+          "allow_control": "Allow control from Home Assistant"
+        },
+        "data_description": {
+          "cloud": "Messages are passed on to the manufacturer. When off, the heat pump communicates only with Home Assistant and the ATTACK app stops working.",
+          "allow_control": "When off, Home Assistant only reads and never changes anything on the heat pump."
+        }
+      }
+    },
+    "error": {
+      "port_in_use": "The port is already in use."
+    },
+    "abort": {
+      "already_configured": "This port is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "cloud": "Keep the ATTACK server and app working",
+          "allow_control": "Allow control from Home Assistant",
+          "cloud_host": "ATTACK server"
+        },
+        "data_description": {
+          "cloud": "Messages are passed on to the manufacturer. When off, the heat pump communicates only with Home Assistant and the ATTACK app stops working.",
+          "allow_control": "When off, Home Assistant only reads and never changes anything on the heat pump."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "state": {
+        "name": "State",
+        "state": {
+          "idle": "Idle",
+          "dhw": "Heating hot water",
+          "heating": "Heating",
+          "cooling": "Cooling"
+        }
+      },
+      "mode": {
+        "name": "Mode",
+        "state": {
+          "heating": "Heating",
+          "dhw": "Hot water",
+          "heating_dhw": "Heating and hot water"
+        }
+      },
+      "outlet_temperature": {
+        "name": "Outlet water"
+      },
+      "inlet_temperature": {
+        "name": "Return water"
+      },
+      "dhw_temperature": {
+        "name": "Hot water"
+      },
+      "heating_temperature": {
+        "name": "Heating water"
+      },
+      "room_temperature": {
+        "name": "Room"
+      },
+      "outdoor_temperature": {
+        "name": "Outdoor"
+      },
+      "target_water_temperature": {
+        "name": "Target water"
+      },
+      "dhw_setpoint": {
+        "name": "Hot water setpoint"
+      },
+      "water_setpoint": {
+        "name": "Circuit 1 fixed setpoint"
+      },
+      "exchanger_temperature": {
+        "name": "Plate exchanger"
+      },
+      "discharge_temperature": {
+        "name": "Discharge"
+      },
+      "suction_temperature": {
+        "name": "Suction"
+      },
+      "evaporator_temperature": {
+        "name": "Evaporator"
+      },
+      "power": {
+        "name": "Power"
+      },
+      "energy_heating": {
+        "name": "Heating consumption"
+      },
+      "energy_dhw": {
+        "name": "Hot water consumption"
+      },
+      "compressor_frequency": {
+        "name": "Compressor frequency"
+      },
+      "expansion_valve": {
+        "name": "Expansion valve"
+      },
+      "high_pressure": {
+        "name": "High pressure"
+      },
+      "low_pressure": {
+        "name": "Low pressure"
+      },
+      "fan_speed": {
+        "name": "Fan"
+      },
+      "current": {
+        "name": "Current"
+      },
+      "voltage": {
+        "name": "Voltage"
+      },
+      "curve_1": {
+        "name": "Circuit 1 curve point 1"
+      },
+      "curve2_1": {
+        "name": "Circuit 2 curve point 1"
+      },
+      "curve_2": {
+        "name": "Circuit 1 curve point 2"
+      },
+      "curve2_2": {
+        "name": "Circuit 2 curve point 2"
+      },
+      "curve_3": {
+        "name": "Circuit 1 curve point 3"
+      },
+      "curve2_3": {
+        "name": "Circuit 2 curve point 3"
+      },
+      "curve_4": {
+        "name": "Circuit 1 curve point 4"
+      },
+      "curve2_4": {
+        "name": "Circuit 2 curve point 4"
+      },
+      "curve_5": {
+        "name": "Circuit 1 curve point 5"
+      },
+      "curve2_5": {
+        "name": "Circuit 2 curve point 5"
+      },
+      "water_setpoint_2": {
+        "name": "Circuit 2 fixed setpoint"
+      },
+      "target_circuit_1": {
+        "name": "Circuit 1 target"
+      },
+      "target_circuit_2": {
+        "name": "Circuit 2 target"
+      }
+    },
+    "binary_sensor": {
+      "compressor": {
+        "name": "Compressor"
+      },
+      "pump": {
+        "name": "Circulation pump"
+      },
+      "valve_dhw": {
+        "name": "Valve to hot water"
+      },
+      "panel": {
+        "name": "Panel"
+      },
+      "cloud": {
+        "name": "ATTACK server"
+      },
+      "circuit_1": {
+        "name": "Circuit 1"
+      },
+      "circuit_2": {
+        "name": "Circuit 2"
+      }
+    },
+    "number": {
+      "dhw_setpoint_control": {
+        "name": "Set hot water"
+      },
+      "water_setpoint_control": {
+        "name": "Set circuit 1 fixed temperature"
+      },
+      "curve_1_control": {
+        "name": "Set circuit 1 curve point 1"
+      },
+      "curve2_1_control": {
+        "name": "Set circuit 2 curve point 1"
+      },
+      "curve_2_control": {
+        "name": "Set circuit 1 curve point 2"
+      },
+      "curve2_2_control": {
+        "name": "Set circuit 2 curve point 2"
+      },
+      "curve_3_control": {
+        "name": "Set circuit 1 curve point 3"
+      },
+      "curve2_3_control": {
+        "name": "Set circuit 2 curve point 3"
+      },
+      "curve_4_control": {
+        "name": "Set circuit 1 curve point 4"
+      },
+      "curve2_4_control": {
+        "name": "Set circuit 2 curve point 4"
+      },
+      "curve_5_control": {
+        "name": "Set circuit 1 curve point 5"
+      },
+      "curve2_5_control": {
+        "name": "Set circuit 2 curve point 5"
+      },
+      "water_setpoint_2_control": {
+        "name": "Set circuit 2 fixed temperature"
+      }
+    },
+    "select": {
+      "mode_control": {
+        "name": "Set mode",
+        "state": {
+          "heating": "Heating",
+          "dhw": "Hot water",
+          "heating_dhw": "Heating and hot water"
+        }
+      }
+    },
+    "switch": {
+      "heating_curve": {
+        "name": "Circuit 1 weather compensation"
+      },
+      "zone_2": {
+        "name": "Circuit 2"
+      },
+      "heating_curve_2": {
+        "name": "Circuit 2 weather compensation"
+      }
+    }
+  },
+  "exceptions": {
+    "port_in_use": {
+      "message": "Port {port} is already in use."
+    },
+    "not_connected": {
+      "message": "The heat pump is not connected."
+    },
+    "not_confirmed": {
+      "message": "The heat pump did not confirm the change. Check the value on its panel."
+    }
+  }
+}
