@@ -2,8 +2,8 @@
   "config": {
     "step": {
       "user": {
-        "title": "Tepelné čerpadlo ATTACK",
-        "description": "Home Assistant bude na tomto portu čekat na panel čerpadla. Spojení panelu je potřeba přesměrovat sem v routeru, viz dokumentace.",
+        "title": "Tepelné čerpadlo ATTACK (neoficiální)",
+        "description": "Toto je neoficiální integrace, výrobce ATTACK ji nevytvořil ani nepodporuje. Home Assistant bude na tomto portu čekat na panel čerpadla. Spojení panelu je potřeba přesměrovat sem v routeru, viz dokumentace.",
         "data": {
           "port": "Port",
           "cloud": "Zachovat server a aplikaci ATTACK",
