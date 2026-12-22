@@ -2,8 +2,8 @@
   "config": {
     "step": {
       "user": {
-        "title": "ATTACK heat pump (unofficial)",
-        "description": "This is an unofficial integration, not made or supported by ATTACK. Home Assistant will wait on this port for the heat pump panel. To receive data, redirect the panel's connection (TCP port 18899) to the IP address of Home Assistant in your router. The router must be able to redirect outgoing connections of a single device (DNAT), ordinary port forwarding is not enough. The requirements and commands for MikroTik are in the integration's documentation.",
+        "title": "ATTACK heat pump (unofficial) – Jackdaw",
+        "description": "Vytápění s Kavkou – Jackdaw project. This is an unofficial integration, not made or supported by ATTACK. Home Assistant will wait on this port for the heat pump panel. To receive data, redirect the panel's connection (TCP port 18899) to the IP address of Home Assistant in your router. The router must be able to redirect outgoing connections of a single device (DNAT), ordinary port forwarding is not enough. The requirements and commands for MikroTik are in the integration's documentation.",
         "data": {
           "port": "Port",
           "cloud": "Keep the ATTACK server and app working",
