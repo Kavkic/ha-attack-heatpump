@@ -1,4 +1,8 @@
+<img src="https://raw.githubusercontent.com/Kavkic/ha-attack-heatpump/main/custom_components/attack_heatpump/brand/icon.png" alt="Jackdaw" width="128">
+
 # ATTACK Heat Pump: neoficiální integrace pro Home Assistant
+
+**Vytápění s Kavkou – projekt Jackdaw** · autor: Jan Kavka
 
 > **⚠️ Neoficiální integrace.** Projekt nevytvořila, neschválila ani nepodporuje
 > společnost ATTACK. S dotazy k integraci se neobracejte na výrobce ani na jeho
@@ -8,7 +12,7 @@
 Místní integrace tepelných čerpadel ATTACK. Panel čerpadla se připojuje přímo
 k Home Assistantu, bez ESP a bez dalšího počítače.
 
-*English: unofficial local integration for ATTACK heat pumps, not affiliated with
+*English: part of the Jackdaw project by Vytápění s Kavkou (Jan Kavka). Unofficial local integration for ATTACK heat pumps, not affiliated with
 or supported by the manufacturer. The panel's TCP
 connection to `heatpump.attack.sk:18899` is redirected to Home Assistant, which
 decodes it and optionally passes it on. See [docs/PROTOCOL.md](docs/PROTOCOL.md).*
@@ -75,7 +79,7 @@ přes DNS, viz [Jiné routery](#jiné-routery).
 1. HACS → Vlastní repozitáře → přidat adresu tohoto repozitáře jako *Integrace*.
    Nebo zkopírovat `custom_components/attack_heatpump` do `/config/custom_components/`.
 2. Restartovat Home Assistant.
-3. Nastavení → Zařízení a služby → Přidat integraci → **ATTACK Heat Pump (Unofficial)**.
+3. Nastavení → Zařízení a služby → Přidat integraci → **ATTACK Heat Pump (Unofficial) – Jackdaw**.
 4. V routeru přesměrovat spojení panelu na Home Assistant, viz níže.
 
 ### Přesměrování v routeru
