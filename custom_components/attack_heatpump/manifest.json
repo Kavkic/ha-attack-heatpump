@@ -1,12 +1,12 @@
 {
   "domain": "attack_heatpump",
   "name": "ATTACK Heat Pump (Unofficial)",
-  "codeowners": [],
+  "codeowners": ["@Kavkic"],
   "config_flow": true,
-  "documentation": "https://github.com/OWNER/ha-attack-heatpump",
+  "documentation": "https://github.com/Kavkic/ha-attack-heatpump",
   "integration_type": "device",
   "iot_class": "local_push",
-  "issue_tracker": "https://github.com/OWNER/ha-attack-heatpump/issues",
+  "issue_tracker": "https://github.com/Kavkic/ha-attack-heatpump/issues",
   "requirements": [],
   "version": "0.2.1"
 }
