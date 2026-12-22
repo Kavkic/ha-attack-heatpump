@@ -2,8 +2,8 @@
   "config": {
     "step": {
       "user": {
-        "title": "ATTACK heat pump",
-        "description": "Home Assistant will wait on this port for the heat pump panel. The panel's connection must be redirected here in your router, see the documentation.",
+        "title": "ATTACK heat pump (unofficial)",
+        "description": "This is an unofficial integration, not made or supported by ATTACK. Home Assistant will wait on this port for the heat pump panel. The panel's connection must be redirected here in your router, see the documentation.",
         "data": {
           "port": "Port",
           "cloud": "Keep the ATTACK server and app working",

@@ -1,5 +1,7 @@
 # Protocol
 
+Unofficial description, not provided or endorsed by the manufacturer.
+
 Worked out from about 2.5 hours of traffic of one unit. TCP, unencrypted, no
 authentication. The panel is the client and speaks first.
 

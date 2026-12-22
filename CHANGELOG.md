@@ -1,5 +1,9 @@
 # Změny
 
+## 0.2.1
+
+- V názvu, průvodci nastavením a návodu je uvedeno, že jde o neoficiální integraci.
+
 ## 0.2.0
 
 - Okruh 2 má vlastní ekvitermní regulaci: přepínač a pět bodů křivky.
